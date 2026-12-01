@@ -165,4 +165,6 @@ New icons are released **in batches, roughly every two weeks**, rather than one 
 
 Need an icon right away? You can use the [Icon Finder](https://elax46.github.io/custom-brand-icons/) to generate your own `custom-brand-icons.js` or build the pack locally.
 
+--- 
+
 Please read the [contribution guidelines](CONTRIBUTING.md) before opening a pull request.
