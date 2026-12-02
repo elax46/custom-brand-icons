@@ -1,0 +1,38 @@
+<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <title>3D Printer Nozzle</title>
+  <path fill="#44739e" fill-rule="evenodd" d="
+    M9.2 2
+    H14.8
+    V6
+    H9.2
+    Z
+
+    M8.2 6
+    H15.8
+    L18 8.2
+    V13.2
+    L15.8 15.4
+    H8.2
+    L6 13.2
+    V8.2
+    Z
+
+    M9 15.4
+    H15
+    L13.7 18.2
+    H10.3
+    Z
+
+    M10.3 18.2
+    H13.7
+    L12.7 21
+    H11.3
+    Z
+
+    M11.6 21
+    H12.4
+    V22
+    H11.6
+    Z
+  "/>
+</svg>
