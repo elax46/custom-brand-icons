@@ -18,6 +18,8 @@
 - Example: `phu:chicken` <img src="/icon-svg/chicken.svg" title="Preview" alt="Preview" width="24"/>
 
 
+<!-- ha-marketplace:exclude-start -->
+
 # Icon Requests
 
 Want an icon? [contribute to the project](#developer-workflow).
@@ -37,6 +39,8 @@ All icons are available in the [framework Iconify](https://github.com/iconify). 
 
 To view all available icons, you can go to the following address. The icon viewer also allows you to generate a `custom brand-icons.js` with only the icons you want, allowing you to streamline the icon pack and eliminate loading issues.
  -  [Icon Finder](https://elax46.github.io/custom-brand-icons/)
+
+<!-- ha-marketplace:exclude-end -->
 
 # Installation Methods
 
@@ -93,6 +97,8 @@ To add custom repositories please follow [this guide](https://hacs.xyz/docs/faq/
 5. Restart Home Assistant.
 
 ---
+
+<!-- ha-marketplace:exclude-start -->
 
 # User Manual
 
@@ -166,5 +172,7 @@ New icons are released **in batches, roughly every two weeks**, rather than one 
 Need an icon right away? You can use the [Icon Finder](https://elax46.github.io/custom-brand-icons/) to generate your own `custom-brand-icons.js` or build the pack locally.
 
 --- 
+
+<!-- ha-marketplace:exclude-end -->
 
 Please read the [contribution guidelines](CONTRIBUTING.md) before opening a pull request.
