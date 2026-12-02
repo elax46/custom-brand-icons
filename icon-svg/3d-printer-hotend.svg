@@ -1,0 +1,62 @@
+<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <title>3D Printer Hotend</title>
+  <path fill="#44739e" fill-rule="evenodd" d="
+    M9 2
+    H15
+    V3.2
+    H9
+    Z
+
+    M8 4
+    H16
+    V5.3
+    H8
+    Z
+
+    M8.6 6.1
+    H15.4
+    V7.4
+    H8.6
+    Z
+
+    M8 8.2
+    H16
+    V9.5
+    H8
+    Z
+
+    M9 10.3
+    H15
+    V11.6
+    H9
+    Z
+
+    M10.7 11.6
+    H13.3
+    V14
+    H10.7
+    Z
+
+    M7.4 14
+    H16.6
+    L17.4 14.8
+    V18.2
+    L16.6 19
+    H7.4
+    L6.6 18.2
+    V14.8
+    Z
+
+    M10 19
+    H14
+    L13.1 20.8
+    H10.9
+    Z
+
+    M10.9 20.8
+    H13.1
+    L12.4 22.2
+    H11.6
+    Z
+  "/>
+</svg>
