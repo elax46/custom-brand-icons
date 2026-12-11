@@ -163,7 +163,7 @@ type: entities
 
 ### 📦 Release Schedule
 
-New icons are released **in batches, roughly every two weeks**, rather than one release per icon. This keeps HACS update notifications to a minimum and reduces cache-related issues after updating.
+New icons are released **in batches, roughly every two weeks**, rather than one release per icon. This keeps Marketplace update notifications to a minimum and reduces cache-related issues after updating.
 
 - Merged icons will be included in the **next scheduled release**, so it may take up to ~2 weeks before your icon is available in `custom-brand-icons.js`.
 - If there are only a few new icons, the release may be postponed and merged into the following one.
