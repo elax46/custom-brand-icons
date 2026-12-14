@@ -5,7 +5,7 @@
   "devDependencies": {
     "fast-glob": "^3.3.3",
     "svg-path-bbox": "^2.1.0",
-    "svgpath": "^2.6.0",
+    "svgpath": "^2.7.2",
     "svgson": "^5.3.1",
     "svgo": "^4.1.0"
   },
