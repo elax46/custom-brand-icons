@@ -73,11 +73,14 @@ window.customIconsets["phu"] = getIcon;
 window.customIcons = window.customIcons || {};
 window.customIcons["phu"] = { getIcon, getIconList };
 
-// Home Assistant decides once, when an <ha-icon> first renders, whether its
-// prefix is a registered custom icon set; if "phu" is not registered yet (the
-// frontend draws the sidebar and the view tab bar before extra_module_url
-// scripts have run) it falls back to an empty legacy <iron-icon> and does not
-// retry. Re-assign "icon" on those elements now that the set exists.
+// Home Assistant's <ha-icon> checks once, when it first renders, whether its
+// prefix is a registered custom icon set. The sidebar and the view tab bar are
+// drawn before extra_module_url / Lovelace resources have loaded this file, so
+// for those icons "phu" is still unknown: ha-icon sets its private _legacy flag
+// and renders an empty <iron-icon>. When _loadIcon() later resolves the icon it
+// returns before clearing that flag, so the icon stays blank. Clear the flag and
+// load again for the icons that are stuck. This relies on private members of
+// ha-icon and does nothing if they are not there.
 (function () {
   if (typeof document === "undefined") return;
   var PREFIX = "phu:";
@@ -86,27 +89,29 @@ window.customIcons["phu"] = { getIcon, getIconList };
     var all = root.querySelectorAll("*");
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
-      if (el.localName === "ha-icon" && typeof el.icon === "string" && el.icon.indexOf(PREFIX) === 0) {
-        var sr = el.shadowRoot;
-        if (!sr || !sr.querySelector("ha-svg-icon, svg")) out.push(el);
+      if (
+        el.localName === "ha-icon" &&
+        typeof el.icon === "string" &&
+        el.icon.indexOf(PREFIX) === 0 &&
+        el._legacy === true &&
+        typeof el._loadIcon === "function"
+      ) {
+        out.push(el);
       }
       if (el.shadowRoot) collect(el.shadowRoot, out);
     }
-  }
-
-  function refresh(el) {
-    var icon = el.icon;
-    el.icon = "";
-    Promise.resolve(el.updateComplete).then(function () {
-      if (el.icon === "") el.icon = icon;
-    });
   }
 
   function run() {
     try {
       var stuck = [];
       collect(document, stuck);
-      stuck.forEach(refresh);
+      stuck.forEach(function (el) {
+        el._legacy = false;
+        Promise.resolve(el._loadIcon()).catch(function (err) {
+          console.warn("custom-brand-icons: could not reload icon", el.icon, err);
+        });
+      });
     } catch (err) {
       console.warn("custom-brand-icons: could not refresh already rendered icons", err);
     }
