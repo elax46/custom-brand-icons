@@ -72,3 +72,48 @@ window.customIconsets["phu"] = getIcon;
 
 window.customIcons = window.customIcons || {};
 window.customIcons["phu"] = { getIcon, getIconList };
+
+// Home Assistant decides once, when an <ha-icon> first renders, whether its
+// prefix is a registered custom icon set; if "phu" is not registered yet (the
+// frontend draws the sidebar and the view tab bar before extra_module_url
+// scripts have run) it falls back to an empty legacy <iron-icon> and does not
+// retry. Re-assign "icon" on those elements now that the set exists.
+(function () {
+  if (typeof document === "undefined") return;
+  var PREFIX = "phu:";
+
+  function collect(root, out) {
+    var all = root.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.localName === "ha-icon" && typeof el.icon === "string" && el.icon.indexOf(PREFIX) === 0) {
+        var sr = el.shadowRoot;
+        if (!sr || !sr.querySelector("ha-svg-icon, svg")) out.push(el);
+      }
+      if (el.shadowRoot) collect(el.shadowRoot, out);
+    }
+  }
+
+  function refresh(el) {
+    var icon = el.icon;
+    el.icon = "";
+    Promise.resolve(el.updateComplete).then(function () {
+      if (el.icon === "") el.icon = icon;
+    });
+  }
+
+  function run() {
+    try {
+      var stuck = [];
+      collect(document, stuck);
+      stuck.forEach(refresh);
+    } catch (err) {
+      console.warn("custom-brand-icons: could not refresh already rendered icons", err);
+    }
+  }
+
+  run();
+  // Elements still being upgraded or attached when the set registered.
+  setTimeout(run, 250);
+  setTimeout(run, 1500);
+})();
