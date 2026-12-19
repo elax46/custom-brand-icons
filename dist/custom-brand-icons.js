@@ -1,4 +1,4 @@
-var CHUNKS = ["cbi-0.js?v=f23f6ad3","cbi-1.js?v=762fe1d8","cbi-2.js?v=12012bff","cbi-3.js?v=e56f804c","cbi-4.js?v=45b05e07","cbi-5.js?v=c8a7c310","cbi-6.js?v=4aef65d3","cbi-7.js?v=0b815af8","cbi-8.js?v=54052b12","cbi-9.js?v=8528e3af","cbi-10.js?v=0cd0083c","cbi-11.js?v=db5c9051","cbi-12.js?v=3643ecf7","cbi-13.js?v=3fa8b633","cbi-14.js?v=7d3c62f1","cbi-15.js?v=b7e06f81","cbi-16.js?v=88561fdc","cbi-17.js?v=e899588f","cbi-18.js?v=ad4d2b4b","cbi-19.js?v=5e487352","cbi-20.js?v=fa7dc299","cbi-21.js?v=d4b2f92e","cbi-22.js?v=aa406367","cbi-23.js?v=ff8a1218","cbi-24.js?v=9661d6fa","cbi-25.js?v=30975332","cbi-26.js?v=eeef9f37","cbi-27.js?v=edcf03a4","cbi-28.js?v=321d726a","cbi-29.js?v=bc114f41","cbi-30.js?v=56b02e58","cbi-31.js?v=799a9521","cbi-32.js?v=03ddbfc0","cbi-33.js?v=67cfe33c","cbi-34.js?v=91fc7eee"];
+var CHUNKS = ["cbi-0.js?v=5caa1033","cbi-1.js?v=762fe1d8","cbi-2.js?v=12012bff","cbi-3.js?v=14b9153b","cbi-4.js?v=45b05e07","cbi-5.js?v=9b717c9b","cbi-6.js?v=4c20d4a0","cbi-7.js?v=6438a2e2","cbi-8.js?v=54052b12","cbi-9.js?v=8528e3af","cbi-10.js?v=57148204","cbi-11.js?v=02aa9aa4","cbi-12.js?v=3643ecf7","cbi-13.js?v=a5e0353e","cbi-14.js?v=7d3c62f1","cbi-15.js?v=b7e06f81","cbi-16.js?v=88561fdc","cbi-17.js?v=6d9335f8","cbi-18.js?v=6ef44653","cbi-19.js?v=5e487352","cbi-20.js?v=9a26d56a","cbi-21.js?v=d4b2f92e","cbi-22.js?v=4831438c","cbi-23.js?v=ff8a1218","cbi-24.js?v=9661d6fa","cbi-25.js?v=1e9aa555","cbi-26.js?v=eeef9f37","cbi-27.js?v=edcf03a4","cbi-28.js?v=321d726a","cbi-29.js?v=bc114f41","cbi-30.js?v=56b02e58","cbi-31.js?v=01548784","cbi-32.js?v=03ddbfc0","cbi-33.js?v=67cfe33c","cbi-34.js?v=91fc7eee"];
 
 // Classic scripts expose their URL here, and chunks sit beside it; as a module
 // document.currentScript is null and "./" resolves against this file's own URL.
@@ -72,3 +72,53 @@ window.customIconsets["phu"] = getIcon;
 
 window.customIcons = window.customIcons || {};
 window.customIcons["phu"] = { getIcon, getIconList };
+
+// Home Assistant's <ha-icon> checks once, when it first renders, whether its
+// prefix is a registered custom icon set. The sidebar and the view tab bar are
+// drawn before extra_module_url / Lovelace resources have loaded this file, so
+// for those icons "phu" is still unknown: ha-icon sets its private _legacy flag
+// and renders an empty <iron-icon>. When _loadIcon() later resolves the icon it
+// returns before clearing that flag, so the icon stays blank. Clear the flag and
+// load again for the icons that are stuck. This relies on private members of
+// ha-icon and does nothing if they are not there.
+(function () {
+  if (typeof document === "undefined") return;
+  var PREFIX = "phu:";
+
+  function collect(root, out) {
+    var all = root.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (
+        el.localName === "ha-icon" &&
+        typeof el.icon === "string" &&
+        el.icon.indexOf(PREFIX) === 0 &&
+        el._legacy === true &&
+        typeof el._loadIcon === "function"
+      ) {
+        out.push(el);
+      }
+      if (el.shadowRoot) collect(el.shadowRoot, out);
+    }
+  }
+
+  function run() {
+    try {
+      var stuck = [];
+      collect(document, stuck);
+      stuck.forEach(function (el) {
+        el._legacy = false;
+        Promise.resolve(el._loadIcon()).catch(function (err) {
+          console.warn("custom-brand-icons: could not reload icon", el.icon, err);
+        });
+      });
+    } catch (err) {
+      console.warn("custom-brand-icons: could not refresh already rendered icons", err);
+    }
+  }
+
+  run();
+  // Elements still being upgraded or attached when the set registered.
+  setTimeout(run, 250);
+  setTimeout(run, 1500);
+})();
